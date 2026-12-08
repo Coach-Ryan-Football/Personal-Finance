@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Budget-O-Rama | Westview Personal Finance Final Project</title>
+<style>
+:root{
+  --wv-blue:#0074c8;
+  --wv-blue-dark:#005696;
+  --wv-orange:#ed7422;
+  --wv-orange-soft:#fff3eb;
+  --wv-black:#231f20;
+  --ink:#1b2228;
+  --muted:#52606d;
+  --line:#d5dde5;
+  --bg:#f2f5f8;
+  --ok:#147a43;
+  --ok-bg:#e8f6ee;
+  --warn:#9e3c00;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Avenir Next','Avenir',Arial,Helvetica,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  padding-bottom:76px;
+}
+.hero{
+  background:linear-gradient(135deg,var(--wv-black) 0%,#12283a 55%,var(--wv-blue-dark) 100%);
+  color:#fff;
+  padding:24px max(20px,calc((100% - 1100px)/2));
+  border-bottom:5px solid var(--wv-orange);
+}
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.badge{
+  display:inline-block;
+  background:var(--wv-orange);
+  color:#fff;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:999px;
+}
+.hashtag{
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.08em;
+  color:#8ec9f5;
+}
+.hero h1{
+  margin:8px 0 4px;
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+.hero p{
+  margin:0;
+  color:#dcebf7;
+  font-size:16px;
+}
+.wrap{
+  max-width:1100px;
+  margin:22px auto;
+  padding:0 16px;
+}
+.notice{
+  background:#fff;
+  border:1px solid var(--line);
+  border-left:6px solid var(--wv-blue);
+  padding:15px 18px;
+  border-radius:12px;
+  margin-bottom:16px;
+  box-shadow:0 2px 8px rgba(35,31,32,.05);
+}
+.notice strong{color:var(--wv-blue-dark)}
+.rules-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.pill{
+  background:#eef6fc;
+  color:var(--wv-blue-dark);
+  border:1px solid #c7e1f5;
+  font-size:13px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:8px;
+}
+.progressbox,.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 3px 10px rgba(35,31,32,.05);
+}
+.progress-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.progressline{
+  height:12px;
+  background:#e4ebf1;
+  border-radius:999px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.progressline span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--wv-blue),var(--wv-orange));
+  width:0;
+  transition:width .25s ease;
+}
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:6px 2px 10px;
+  -webkit-overflow-scrolling:touch;
+}
+.tab{
+  flex:0 0 auto;
+  min-height:44px;
+  border:1.5px solid var(--line);
+  background:#fff;
+  border-radius:10px;
+  padding:9px 13px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+  transition:all .15s;
+}
+.tab.active{
+  background:var(--wv-blue);
+  color:#fff;
+  border-color:var(--wv-blue);
+}
+.tab:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.tab.done{
+  border-color:#93d3b0;
+  background:#f4fbf7;
+}
+.tab.done:after{
+  content:' ✓';
+  color:var(--ok);
+  font-weight:900;
+}
+.tab.active.done{
+  background:var(--wv-blue);
+  color:#fff;
+}
+.tab.active.done:after{color:#ffe08a}
+.sectionhead{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+  border-bottom:3px solid var(--wv-orange);
+  padding-bottom:12px;
+  margin-bottom:16px;
+}
+.sectionhead h2{
+  font-size:24px;
+  font-weight:800;
+  margin:0;
+  color:var(--wv-black);
+}
+.sectionhead p{
+  color:#38444f;
+  margin:6px 0 0;
+  font-size:15px;
+}
+.speak-btn{
+  flex:0 0 auto;
+  min-height:42px;
+  background:#eef6fc;
+  color:var(--wv-blue-dark);
+  border:1.5px solid #b8daf4;
+  border-radius:10px;
+  padding:8px 12px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.field.full{grid-column:1/-1}
+label{
+  font-weight:800;
+  font-size:15px;
+  color:var(--wv-black);
+}
+.hint{
+  font-size:13px;
+  color:var(--muted);
+}
+input,textarea,select{
+  font:inherit;
+  font-size:16px;
+  border:1.5px solid #b4c2ce;
+  border-radius:10px;
+  padding:12px;
+  background:#fff;
+  width:100%;
+  min-width:0;
+  min-height:48px;
+}
+textarea{
+  min-height:105px;
+  resize:vertical;
+  line-height:1.5;
+}
+input:focus,textarea:focus,select:focus{
+  outline:3px solid rgba(0,116,200,.25);
+  border-color:var(--wv-blue);
+}
+.paste-warning{
+  display:none;
+  background:var(--wv-orange-soft);
+  color:var(--warn);
+  border:1px solid #f7c3a1;
+  border-radius:8px;
+  padding:7px 10px;
+  font-size:13px;
+  font-weight:700;
+}
+.paste-warning.show{display:block}
+.calc{
+  background:#eef6fc;
+  border:1.5px solid #c2dff5;
+  border-left:5px solid var(--wv-blue);
+  border-radius:10px;
+  padding:14px;
+  margin:14px 0;
+  font-size:15px;
+}
+.calc strong{color:var(--wv-blue-dark)}
+.shot-box{
+  border:2px dashed #8ebce0;
+  background:#f8fbfe;
+  border-radius:12px;
+  padding:14px;
+  margin-top:4px;
+}
+.shot-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-top:8px;
+}
+.shot-paste-zone{
+  flex:1 1 220px;
+  min-height:48px;
+  border:1.5px solid #b4c2ce;
+  background:#fff;
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:14px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  cursor:text;
+}
+.shot-paste-zone:focus{
+  outline:3px solid rgba(237,116,34,.28);
+  border-color:var(--wv-orange);
+  color:var(--wv-black);
+}
+.file-label{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:10px 16px;
+  background:var(--wv-blue);
+  color:#fff;
+  border-radius:10px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+}
+.file-label input{display:none}
+.shot-preview{
+  margin-top:12px;
+  display:none;
+}
+.shot-preview.has-img{display:block}
+.shot-preview img{
+  max-width:100%;
+  max-height:340px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  display:block;
+}
+.shot-remove{
+  margin-top:8px;
+  background:#feeceb;
+  color:#a61d1d;
+  border:1px solid #f5b9b5;
+  border-radius:8px;
+  padding:7px 12px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+.actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.btn{
+  min-height:48px;
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  background:var(--wv-blue);
+  color:#fff;
+}
+.btn.orange{background:var(--wv-orange);color:#fff}
+.btn.secondary{
+  background:#eaf0f5;
+  color:var(--wv-black);
+  border:1.5px solid #c5d1dc;
+}
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.status{
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+}
+.footer{
+  font-size:13px;
+  color:var(--muted);
+  text-align:center;
+  padding:16px;
+}
+
+.investment-allocation{
+  grid-column:1/-1;background:#f8fbfe;border:1.5px solid #c7ddec;
+  border-radius:12px;padding:16px;margin-top:4px
+}
+.allocation-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.allocation-option{display:grid;grid-template-columns: minmax(0,1fr) 105px;gap:10px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px}
+.allocation-option label{display:flex;gap:8px;align-items:center;font-size:14px}
+.allocation-option input[type=checkbox]{width:18px;min-height:18px}
+.allocation-option input[type=number]{min-height:40px;padding:7px}
+.pie-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.pie-chart{width:190px;height:190px;flex:0 0 190px;border-radius:50%;border:1px solid #d2dce5;background:conic-gradient(#dce5ec 0% 100%)}
+.pie-legend{font-size:14px;display:grid;gap:5px}
+.allocation-total{font-weight:800;margin-top:8px}
+@media(max-width:720px){.allocation-options{grid-template-columns:1fr}}
+.hide{display:none!important}
+
+/* Teacher Access Corner Button & Modal */
+.teacher-fab{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:900;
+  background:var(--wv-black);
+  color:#fff;
+  border:2px solid var(--wv-orange);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+  opacity:.88;
+}
+.teacher-fab:hover{opacity:1}
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(20,26,32,.68);
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modal-card{
+  background:#fff;
+  width:100%;
+  max-width:780px;
+  max-height:88vh;
+  overflow-y:auto;
+  border-radius:14px;
+  border-top:6px solid var(--wv-orange);
+  padding:20px;
+  box-shadow:0 12px 32px rgba(0,0,0,.3);
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+  margin-bottom:14px;
+}
+.teacher-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+  font-size:14px;
+}
+.teacher-table th,.teacher-table td{
+  border:1px solid var(--line);
+  padding:8px 10px;
+  text-align:left;
+}
+.teacher-table th{background:#eef6fc;color:var(--wv-black)}
+
+@media(max-width:720px){
+  .grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .sectionhead{flex-direction:column}
+  .hero h1{font-size:26px}
+}
+@media print{
+  body{background:#fff;font-size:11pt;padding:0}
+  .hero{
+    background:var(--wv-black)!important;
+    color:#fff!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+    padding:14px 18px;
+  }
+  .wrap{max-width:none;margin:0;padding:0}
+  .notice,.progressbox,.tabs,.actions,.footer,.btn,.speak-btn,.teacher-fab,.modal-backdrop,.shot-controls,.paste-warning{display:none!important}
+  .panel{border:0;box-shadow:none;padding:6px 0;margin:0}
+  .section{display:block!important;break-inside:avoid;page-break-inside:avoid;margin-bottom:18px;border-bottom:1px solid #ccc;padding-bottom:12px}
+  .sectionhead{border-bottom:2px solid var(--wv-orange);padding-bottom:6px;margin-bottom:10px}
+  .sectionhead h2{font-size:15pt}
+  input,textarea,select{
+    border:0;
+    border-bottom:1px solid #999;
+    border-radius:0;
+    padding:3px 0;
+    min-height:auto;
+    background:#fff;
+  }
+  textarea{min-height:36px}
+  .shot-box{border:1px solid #ccc;padding:8px;background:#fff}
+  .shot-preview img{max-height:240px}
+  .pie-chart{width:145px;height:145px;flex-basis:145px}
+  .calc{background:#f3f7fa!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <span class="badge">Westview Wolverines • Personal Finance</span>
+    <span class="hashtag">#WEAREWESTVIEW</span>
+  </div>
+  <h1>BUDGET-O-RAMA</h1>
+  <p>Your First Month as an Independent Adult • Omaha Metro Area</p>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <strong>Mission Briefing:</strong> You are 22 years old, living on your own in the Omaha metro area with a full-time job, your own apartment, transportation, bills, and a social life. Build a realistic monthly budget backed by real research—not guesses.
+    <div class="rules-row">
+      <span class="pill">1. Use Net Monthly Pay</span>
+      <span class="pill">2. Expenses + Savings ≤ Net Income</span>
+      <span class="pill">3. Type Answers in Your Own Words (No Text Pasting)</span>
+      <span class="pill">4. Attach Screenshots for Proof</span>
+    </div>
+  </div>
+
+  <div class="progressbox">
+    <div class="progress-top">
+      <strong id="progressText">0 of 15 sections complete</strong>
+      <span class="status" id="saveStatus">Auto-saves on this iPad/device</span>
+    </div>
+    <div class="progressline"><span id="progressBar"></span></div>
+    <div class="tabs" id="tabs" aria-label="Project Sections"></div>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="panel" id="finalPanel">
+    <h2>Final Submission &amp; PDF Print</h2>
+    <p>Complete the sections in any order. You can submit at any time, but you will receive a warning if any sections are incomplete. When ready, tap <strong>Submit &amp; Print PDF</strong>, save your packet as a PDF, and upload it to Canvas.</p>
+    <div class="actions">
+      <button class="btn orange" id="pdfBtn">Submit &amp; Print PDF for Canvas</button>
+      <button class="btn secondary" id="jsonBtn">Save Backup File (.json)</button>
+    </div>
+    <p class="hint" style="margin-top:10px">Tip for iPad: When the print window opens, pinch outward on the preview (or tap the Share icon) and choose <strong>Save to Files</strong> to create your PDF for Canvas.</p>
+  </div>
+
+  <div class="footer">Omaha Westview High School • Business &amp; Personal Finance • #WEAREWESTVIEW</div>
+</main>
+
+<button class="teacher-fab" id="teacherBtn" type="button">Teacher Access</button>
+
+<div class="modal-backdrop hide" id="teacherModal" role="dialog" aria-modal="true" aria-labelledby="teacherTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="teacherTitle" style="margin:0;color:var(--wv-black)">Teacher Review Portal</h2>
+      <button class="btn secondary" id="closeTeacherBtn" type="button" style="min-height:38px;padding:6px 12px">Close</button>
+    </div>
+    <div id="teacherLogin">
+      <label for="teacherPin">Enter Teacher Access Code</label>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <input id="teacherPin" type="password" inputmode="numeric" placeholder="Enter 4-digit code" style="max-width:220px">
+        <button class="btn" id="unlockTeacherBtn" type="button">Unlock</button>
+      </div>
+      <p id="pinError" class="hint" style="color:#b00020;font-weight:700"></p>
+    </div>
+    <div id="teacherDash" class="hide">
+      <div id="teacherSummary"></div>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn orange" type="button" onclick="window.print()">Print Full Student Packet (PDF)</button>
+        <label class="file-label" style="background:var(--wv-black)">
+          Load Student Backup (.json)
+          <input type="file" id="loadJsonInput" accept=".json,application/json">
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S=[
+  {
+    title:'1. Your Job & Monthly Income',
+    desc:'Choose a realistic entry-level full-time job in Omaha. Assumption: 40 hours/week × 52 weeks = 2,080 paid hours/year with a 20% tax estimate.',
+    fields:[
+      ['student','Student Full Name'],
+      ['period','Class Period (e.g., 1st, 4th, 5th, 6th)'],
+      ['job','Job Title & Omaha Employer'],
+      ['wage','Hourly Wage ($)','number'],
+      ['hours','Hours Worked per Week (40)','number']
+    ],
+    calc:'income'
+  },
+  {
+    title:'2. Savings Target & Investing',
+    desc:'Save/invest 10% of net monthly income if it is under $3,000, or 15% if it is $3,000 or more. For each option, explain its definition, 2 strengths, and 2 weaknesses. Then build a savings/investment mix in the interactive pie chart. Select one or more options and assign percentages that total 100%.',
+    fields:[
+      ['stocksDefinition','Stocks — Definition','textarea'],
+      ['stocksStrengths','Stocks — 2 Strengths','textarea'],
+      ['stocksWeaknesses','Stocks — 2 Weaknesses','textarea'],
+      ['bondsDefinition','Bonds — Definition','textarea'],
+      ['bondsStrengths','Bonds — 2 Strengths','textarea'],
+      ['bondsWeaknesses','Bonds — 2 Weaknesses','textarea'],
+      ['fundsDefinition','Mutual Funds / ETFs — Definition','textarea'],
+      ['fundsStrengths','Mutual Funds / ETFs — 2 Strengths','textarea'],
+      ['fundsWeaknesses','Mutual Funds / ETFs — 2 Weaknesses','textarea'],
+      ['cdDefinition','Certificates of Deposit (CDs) — Definition','textarea'],
+      ['cdStrengths','Certificates of Deposit (CDs) — 2 Strengths','textarea'],
+      ['cdWeaknesses','Certificates of Deposit (CDs) — 2 Weaknesses','textarea'],
+      ['mmaDefinition','Money Market Accounts — Definition','textarea'],
+      ['mmaStrengths','Money Market Accounts — 2 Strengths','textarea'],
+      ['mmaWeaknesses','Money Market Accounts — 2 Weaknesses','textarea'],
+      ['whyInvestment','Why does this plan fit your risk level, access to cash, and goals?','textarea']
+    ],
+    investmentChart:true,
+    calc:'savings'
+  },
+  {
+    title:'3. Housing Research',
+    desc:'Find a real Omaha-area rental available now or by May 30. You may have 1 roommate only in a 2-bedroom apartment (split rent and shared utilities 50/50). Attach a screenshot of the listing.',
+    fields:[
+      ['property','Apartment / Property Name'],
+      ['address','Street Address, City & ZIP'],
+      ['bedrooms','Number of Bedrooms','number'],
+      ['sqft','Square Footage','number'],
+      ['roommate','Roommate? (Yes or No)'],
+      ['rent','Total Monthly Rent Before Split ($)','number'],
+      ['rentShare','Your Monthly Rent Share ($)','number'],
+      ['application','Application Fee — One-Time Cost ($)','number'],
+      ['deposit','Security Deposit — One-Time Cost ($)','number'],
+      ['rentalProof','Listing Website / Source & Notes','textarea']
+    ],
+    screenshot:{key:'shotHousing',label:'Apartment Listing Screenshot (Required Proof)'}
+  },
+  {
+    title:'4. Utilities & Subscriptions',
+    desc:'Use these monthly project estimates (split 50/50 if you have a 2BR roommate): Electricity $60, Gas/Water $45, Cell Phone $50. Research real internet and streaming plans. Do not split gym costs.',
+    fields:[
+      ['electric','Electricity ($60 estimate or $30 split) ($)','number'],
+      ['gaswater','Natural Gas / Water ($45 estimate or $22.50 split) ($)','number'],
+      ['cell','Cell Phone ($50 estimate) ($)','number'],
+      ['internet','Wired Internet — Provider, Speed & Monthly Cost','textarea'],
+      ['stream1','Streaming Service #1 — Name & Monthly Cost','textarea'],
+      ['stream2','Streaming Service #2 — Name & Monthly Cost (or None)','textarea'],
+      ['gym','Gym Membership (Optional — $0 if none) ($)','number'],
+      ['utilitiesTotal','Total Monthly Utilities & Subscriptions ($)','number']
+    ]
+  },
+  {
+    title:'5. Vehicle Research',
+    desc:'Find a real 2016–2027 car or truck for sale in Omaha with under 75,000 miles and a price of at least $12,000. Attach a screenshot of the vehicle listing.',
+    fields:[
+      ['year','Vehicle Year (2016–2027)','number'],
+      ['make','Make (e.g., Honda, Ford, Toyota)'],
+      ['model','Model & Trim'],
+      ['mileage','Mileage (Must be under 75,000)','number'],
+      ['price','Purchase Price (At least $12,000) ($)','number'],
+      ['citympg','City MPG','number'],
+      ['highwaympg','Highway MPG','number'],
+      ['vehicleProof','Vehicle Listing Website / Dealer & Notes','textarea']
+    ],
+    screenshot:{key:'shotVehicle',label:'Vehicle Listing Screenshot (Required Proof)'}
+  },
+  {
+    title:'6. Auto Loan Comparison',
+    desc:'Assume you finance the full vehicle price. Compare 48 months at 7.0% APR vs. 60 months at 7.5% APR using the calculator below, then pick one.',
+    fields:[
+      ['loan48','48-Month Loan (7.0%): Monthly Payment, Total Paid & Total Interest ($)','textarea'],
+      ['loan60','60-Month Loan (7.5%): Monthly Payment, Total Paid & Total Interest ($)','textarea'],
+      ['loanChoice','Chosen Loan Term (48 or 60 months)'],
+      ['carPayment','Chosen Monthly Car Payment ($)','number'],
+      ['loanReason','Why is this vehicle and loan term smart for your monthly budget?','textarea']
+    ],
+    calc:'loan'
+  },
+  {
+    title:'7. Monthly Driving Estimate',
+    desc:'Assume you commute to Charles Schwab (200 S. 108th Ave, Omaha, NE) 20 workdays/month plus 400 personal miles/month. Check current Omaha gas prices.',
+    fields:[
+      ['commute','One-Way Commute Distance (Miles)','number'],
+      ['personalMiles','Additional Personal Miles per Month (400)','number'],
+      ['cityMpgUsed','Vehicle City MPG','number'],
+      ['gasPrice','Current Omaha Gas Price ($/Gallon)','number'],
+      ['gasSource','Gas Price Source & Date Checked'],
+      ['fuelCost','Total Monthly Fuel Cost ($)','number'],
+      ['transportReality','What other car expenses must adults budget for (oil changes, tires, registration, repairs)?','textarea']
+    ],
+    calc:'fuel'
+  },
+  {
+    title:'8. Insurance',
+    desc:'Assume you are 22 years old and your job covers health insurance. Get a real monthly auto insurance quote for your vehicle/ZIP. Renters insurance: $10 (studio/1BR) or $14 (2BR+).',
+    fields:[
+      ['zip','Rental ZIP Code'],
+      ['autoInsurance','Monthly Auto Insurance Quote ($)','number'],
+      ['rentersInsurance','Monthly Renters Insurance ($10 or $14) ($)','number'],
+      ['insuranceTotal','Total Monthly Insurance ($)','number'],
+      ['insuranceProof','Auto Insurance Quote Company & Date Checked','textarea']
+    ],
+    screenshot:{key:'shotInsurance',label:'Auto Insurance Quote Screenshot (Optional / Helpful Proof)',optional:true}
+  },
+  {
+    title:'9. Entertainment & Social Life',
+    desc:'Plan 4 weeks of realistic activities in Omaha. Include any restaurant/fast-food meals here and also note them in your weekly food planner.',
+    fields:[
+      ['week1','Week 1: Activities & Cost ($)','textarea'],
+      ['week2','Week 2: Activities & Cost ($)','textarea'],
+      ['week3','Week 3: Activities & Cost ($)','textarea'],
+      ['week4','Week 4: Activities & Cost ($)','textarea'],
+      ['entertainmentTotal','Total Monthly Entertainment Cost ($)','number'],
+      ['entertainmentReflection','Is your entertainment budget realistic? Explain one trade-off you made.','textarea']
+    ]
+  },
+  {
+    title:'10. Clothing & Accessories',
+    desc:'Budget for business-casual work attire: at least 2 dress shirts, 2 pairs of pants/jeans, and 1 extra item. List item, store/brand, and price.',
+    fields:[
+      ['clothingList','List at least 5 items: Item | Store / Brand | Price ($)','textarea'],
+      ['clothingTotal','Total Monthly Clothing Cost ($)','number']
+    ]
+  },
+  {
+    title:'11. Miscellaneous Expenses',
+    desc:'Budget monthly personal care, cleaning supplies, laundry, and daily necessities. (If an item lasts 2 months, divide the price by 2.)',
+    fields:[
+      ['hygiene','Personal Hygiene — Monthly Cost ($)','number'],
+      ['hair','Hair Care — Monthly Cost ($)','number'],
+      ['cleaning','Cleaning Supplies — Monthly Cost ($)','number'],
+      ['laundry','Laundry (Wash + Dry) — Monthly Cost ($)','number'],
+      ['otherNecessities','Other Necessities — Monthly Cost ($)','number'],
+      ['miscTotal','Total Monthly Miscellaneous Cost ($)','number']
+    ]
+  },
+  {
+    title:'12. Student Loan Payment',
+    desc:'Enter the average U.S. monthly student loan payment provided by your teacher, then explain one smart strategy for managing student debt.',
+    fields:[
+      ['studentLoan','Monthly Student Loan Payment ($)','number'],
+      ['loanStrategy','Explain one strategy that helps a young adult manage student loan debt.','textarea']
+    ]
+  },
+  {
+    title:'13. Weekly Menu Planner',
+    desc:'Plan Breakfast, Lunch, Dinner, and Snacks/Drinks for Monday–Sunday. Keep meals balanced, repeat a meal no more than twice, and limit eating out to 2 meals max.',
+    fields:[
+      ['menu','Monday–Sunday Plan: Breakfast | Lunch | Dinner | Snacks & Drinks','textarea'],
+      ['menuCheck','Does your menu include fruits, veggies, protein, and grains within your budget?','textarea']
+    ]
+  },
+  {
+    title:'14. Weekly Grocery List',
+    desc:'List real store prices for everything needed for your weekly menu (skip basic spices/condiments). Multiply your weekly total by 4.3 for your monthly food cost.',
+    fields:[
+      ['groceryList','Grocery Items: Item | Brand | Size/Weight | Price ($)','textarea'],
+      ['weeklyGrocery','Weekly Grocery Total ($)','number'],
+      ['monthlyFood','Monthly Food Cost (Weekly Total × 4.3) ($)','number'],
+      ['store','Omaha Grocery Store & Location'],
+      ['priceDate','Date Prices Checked'],
+      ['groceryAdjust','How could you lower your grocery bill if needed?','textarea']
+    ]
+  },
+  {
+    title:'15. Final Budget & Reflection',
+    desc:'Transfer every monthly category total below. Do NOT include one-time move-in costs in your monthly total. Your expenses + savings must be less than or equal to your net income.',
+    fields:[
+      ['budgetSavings','1. Savings / Investments ($)','number'],
+      ['budgetRent','2. Housing / Rent ($)','number'],
+      ['budgetUtilities','3. Utilities & Subscriptions ($)','number'],
+      ['budgetCar','4. Auto Loan Payment ($)','number'],
+      ['budgetTransport','5. Fuel / Transportation ($)','number'],
+      ['budgetInsurance','6. Insurance ($)','number'],
+      ['budgetEntertainment','7. Entertainment & Dining Out ($)','number'],
+      ['budgetClothing','8. Clothing & Accessories ($)','number'],
+      ['budgetMisc','9. Miscellaneous Expenses ($)','number'],
+      ['budgetStudentLoan','10. Student Loan Payment ($)','number'],
+      ['budgetFood','11. Groceries / Food ($)','number'],
+      ['netIncome','Net Monthly Income (from Section 1) ($)','number'],
+      ['moveCosts','One-Time Move-In Costs: Application + Deposit + Moving ($)','number'],
+      ['movePlan','How will you pay for your one-time move-in costs?','textarea'],
+      ['reflection1','Reflection 1: What was the hardest or most surprising part of budgeting on your own?','textarea'],
+      ['reflection2','Reflection 2: Which category cost more than you expected and why?','textarea'],
+      ['reflection3','Reflection 3: What adjustments did you make so your budget stayed within your income?','textarea'],
+      ['evidenceCheck','Final Readiness Check: Confirm all screenshots, links, calculations, and leftover balance ($0+) are complete.','textarea']
+    ],
+    calc:'budget'
+  }
+];
+
+const KEY='westview_budgetorama_v2';
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){data={}}
+if(!data._pasteAttempts)data._pasteAttempts=0;
+let current=0;
+
+const root=document.getElementById('sections');
+const tabs=document.getElementById('tabs');
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function val(k){return data[k]??''}
+function saveStore(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(data));
+    document.getElementById('saveStatus').textContent='Saved on device • '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  }catch(e){
+    document.getElementById('saveStatus').textContent='Storage full—use fewer/smaller screenshots or save backup.';
+  }
+}
+function set(k,v){
+  data[k]=v;
+  saveStore();
+  renderProgress();
+}
+
+function speakSection(idx){
+  if(!('speechSynthesis' in window)){
+    alert('Read-aloud is not supported in this browser.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const s=S[idx];
+  const text=s.title+'. '+s.desc+'. Fields to complete: '+s.fields.map(f=>f[1]).join('. ');
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.rate=0.96;
+  window.speechSynthesis.speak(utter);
+}
+
+function fieldHTML(f){
+  const [k,label,type='text']=f;
+  const id='f_'+k;
+  const warnId='w_'+k;
+  return `
+    <div class="field ${type==='textarea'?'full':''}">
+      <label for="${id}">${esc(label)} *</label>
+      ${type==='textarea'
+        ? `<textarea id="${id}" data-key="${k}" required>${esc(val(k))}</textarea>`
+        : `<input id="${id}" data-key="${k}" type="${type==='number'?'number':'text'}" ${type==='number'?'step="any" inputmode="decimal"':''} value="${esc(val(k))}" required>`
+      }
+      <div class="paste-warning" id="${warnId}">Pasting is disabled in text boxes. Please type this answer in your own words.</div>
+    </div>
+  `;
+}
+
+function screenshotHTML(shot){
+  if(!shot)return '';
+  const imgData=val(shot.key);
+  const reqTag=shot.optional?'':' *';
+  return `
+    <div class="field full" style="margin-top:14px">
+      <label>${esc(shot.label)}${reqTag}</label>
+      <div class="shot-box">
+        <span class="hint">On iPad: Tap <strong>Choose Screenshot</strong> to pick from Photos/Files, or tap the paste box and press <strong>Paste</strong>.</span>
+        <div class="shot-controls">
+          <label class="file-label">
+            Choose Screenshot
+            <input type="file" accept="image/*" data-shot-file="${shot.key}">
+          </label>
+          <div class="shot-paste-zone" tabindex="0" data-shot-paste="${shot.key}" role="textbox" aria-label="Paste screenshot here">
+            Tap here &amp; Paste Screenshot
+          </div>
+        </div>
+        <div class="shot-preview ${imgData?'has-img':''}" id="prev_${shot.key}">
+          ${imgData?`<img src="${imgData}" alt="Uploaded proof screenshot">`:''}
+          <button type="button" class="shot-remove" data-shot-remove="${shot.key}">Remove Screenshot</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+const INVESTMENT_OPTIONS=[
+  ['savings','High-Yield Savings Account'],['mma','Money Market Account'],
+  ['cd','Certificate of Deposit (CD)'],['bonds','Bonds'],
+  ['stocks','Stocks'],['funds','Mutual Funds / ETFs']
+];
+const PIE_COLORS=['#0074c8','#ed7422','#147a43','#7b61a8','#d14b63','#d2a51d'];
+
+function investmentChartHTML(){
+  const alloc=data.allocations||{};
+  return `<div class="investment-allocation">
+    <h3 style="margin:0 0 4px;color:var(--wv-black)">Build Your Savings &amp; Investment Mix</h3>
+    <p class="hint">Select every account or investment you plan to use. Enter the percentage of your monthly savings going to each selected option. Your selected percentages must total 100%.</p>
+    <div class="allocation-options">
+      ${INVESTMENT_OPTIONS.map(([key,label])=>`
+        <div class="allocation-option">
+          <label><input type="checkbox" data-alloc-check="${key}" ${alloc[key]?.selected?'checked':''}> ${label}</label>
+          <div><label class="hint" for="alloc_${key}">Percent</label>
+            <input id="alloc_${key}" type="number" min="0" max="100" step="1" inputmode="numeric"
+              data-alloc-percent="${key}" value="${alloc[key]?.percent??''}" placeholder="0" ${alloc[key]?.selected?'':'disabled'}>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="allocation-total" id="allocationTotal"></div>
+    <div class="pie-wrap">
+      <div class="pie-chart" id="allocationPie" role="img" aria-label="Savings and investment allocation pie chart"></div>
+      <div class="pie-legend" id="allocationLegend"></div>
+    </div>
+  </div>`;
+}
+
+function updateInvestmentChart(){
+  const alloc=data.allocations||{};
+  const chosen=INVESTMENT_OPTIONS.filter(([key])=>alloc[key]?.selected);
+  const total=chosen.reduce((sum,[key])=>sum+(Number(alloc[key].percent)||0),0);
+  const totalEl=document.getElementById('allocationTotal');
+  const pie=document.getElementById('allocationPie');
+  const legend=document.getElementById('allocationLegend');
+  if(!totalEl||!pie||!legend)return;
+  totalEl.textContent=`Selected allocation total: ${total}% ${total===100?'✓':'— must equal 100%'}`;
+  totalEl.style.color=total===100?'var(--ok)':'var(--warn)';
+  let cursor=0;
+  const stops=[];
+  legend.innerHTML=chosen.map(([key,label])=>{
+    const pct=Math.max(0,Number(alloc[key].percent)||0);
+    const start=cursor;cursor+=pct;
+    stops.push(`${PIE_COLORS[INVESTMENT_OPTIONS.findIndex(x=>x[0]===key)]} ${start}% ${cursor}%`);
+    const color=PIE_COLORS[INVESTMENT_OPTIONS.findIndex(x=>x[0]===key)];
+    return `<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${color};margin-right:7px"></span>${esc(label)}: ${pct}%</div>`;
+  }).join('')||'<span class="hint">Select an option to see your chart.</span>';
+  pie.style.background=chosen.length&&total>0?`conic-gradient(${stops.join(',')})`:'conic-gradient(#dce5ec 0% 100%)';
+  pie.setAttribute('aria-label',chosen.map(([key,label])=>`${label} ${alloc[key].percent||0}%`).join(', ')||'No investments selected');
+}
+
+function bindInvestmentChart(){
+  root.querySelectorAll('[data-alloc-check]').forEach(el=>el.addEventListener('change',()=>{
+    const key=el.dataset.allocCheck;
+    data.allocations=data.allocations||{};
+    data.allocations[key]=data.allocations[key]||{selected:false,percent:''};
+    data.allocations[key].selected=el.checked;
+    const pct=document.querySelector(`[data-alloc-percent="${key}"]`);
+    pct.disabled=!el.checked;
+    if(!el.checked)pct.value='';
+    saveStore();updateInvestmentChart();renderProgress();updateButtons();
+  }));
+  root.querySelectorAll('[data-alloc-percent]').forEach(el=>el.addEventListener('input',()=>{
+    const key=el.dataset.allocPercent;
+    data.allocations=data.allocations||{};
+    data.allocations[key]=data.allocations[key]||{selected:true,percent:''};
+    data.allocations[key].percent=el.value;
+    saveStore();updateInvestmentChart();renderProgress();updateButtons();
+  }));
+  updateInvestmentChart();
+}
+
+function calcHTML(kind){
+  if(kind==='income')return `<div class="calc" id="calc-income"></div>`;
+  if(kind==='savings')return `<div class="calc" id="calc-savings"></div>`;
+  if(kind==='loan')return `<div class="calc"><strong>Auto Loan Calculator:</strong> Uses your vehicle price from Section 5.<div id="calc-loan" style="margin-top:6px"></div></div>`;
+  if(kind==='fuel')return `<div class="calc" id="calc-fuel"></div>`;
+  if(kind==='budget')return `<div class="calc" id="calc-budget"></div>`;
+  return '';
+}
+
+function compressImage(fileOrBlob,cb){
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement('canvas');
+      const maxW=1000;
+      const scale=img.width>maxW?maxW/img.width:1;
+      canvas.width=Math.round(img.width*scale);
+      canvas.height=Math.round(img.height*scale);
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      cb(canvas.toDataURL('image/jpeg',0.78));
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(fileOrBlob);
+}
+
+function attachScreenshot(key,dataUrl){
+  set(key,dataUrl);
+  const prev=document.getElementById('prev_'+key);
+  if(prev){
+    prev.classList.add('has-img');
+    prev.innerHTML=`<img src="${dataUrl}" alt="Uploaded proof screenshot"><button type="button" class="shot-remove" data-shot-remove="${key}">Remove Screenshot</button>`;
+    prev.querySelector('[data-shot-remove]').addEventListener('click',()=>removeScreenshot(key));
+  }
+  updateButtons();
+}
+
+function removeScreenshot(key){
+  delete data[key];
+  saveStore();
+  const prev=document.getElementById('prev_'+key);
+  if(prev){
+    prev.classList.remove('has-img');
+    prev.innerHTML='';
+  }
+  renderProgress();
+  updateButtons();
+}
+
+function render(){
+  root.innerHTML=S.map((s,i)=>`
+    <section class="panel section ${i===current?'':'hide'}" id="sec${i}">
+      <div class="sectionhead">
+        <div>
+          <h2>${esc(s.title)}</h2>
+          <p>${esc(s.desc)}</p>
+        </div>
+        <button type="button" class="speak-btn" onclick="speakSection(${i})">🔊 Read Directions</button>
+      </div>
+      ${s.calc?calcHTML(s.calc):''}
+      <div class="grid">
+        ${s.fields.map(fieldHTML).join('')}
+        ${s.investmentChart?investmentChartHTML():''}
+        ${screenshotHTML(s.screenshot)}
+      </div>
+      <div class="actions">
+        <button type="button" class="btn secondary" ${i===0?'disabled':''} onclick="go(${i-1})">← Previous</button>
+        <span class="status" id="sectionStatus${i}"></span>
+        <button type="button" class="btn" id="next${i}" onclick="next(${i})">${i===14?'Go to Final PDF Print ↓':'Save & Next Section →'}</button>
+      </div>
+    </section>
+  `).join('');
+
+  // Input listeners & strict anti-paste for text/number boxes
+  root.querySelectorAll('[data-key]').forEach(el=>{
+    el.addEventListener('input',e=>{
+      set(e.target.dataset.key,e.target.value);
+      updateCalcs();
+      updateButtons();
+    });
+    const blockPaste=e=>{
+      e.preventDefault();
+      data._pasteAttempts=(data._pasteAttempts||0)+1;
+      saveStore();
+      const warn=document.getElementById('w_'+el.dataset.key);
+      if(warn){
+        warn.classList.add('show');
+        clearTimeout(warn._t);
+        warn._t=setTimeout(()=>warn.classList.remove('show'),3500);
+      }
+    };
+    el.addEventListener('paste',blockPaste);
+    el.addEventListener('drop',blockPaste);
+  });
+
+  if(S[current].investmentChart)bindInvestmentChart();
+
+  // Screenshot file upload handlers
+  root.querySelectorAll('[data-shot-file]').forEach(inp=>{
+    inp.addEventListener('change',e=>{
+      const file=e.target.files&&e.target.files[0];
+      if(!file)return;
+      compressImage(file,url=>attachScreenshot(inp.dataset.shotFile,url));
+    });
+  });
+
+  // Screenshot paste handlers
+  root.querySelectorAll('[data-shot-paste]').forEach(zone=>{
+    zone.addEventListener('paste',e=>{
+      const items=(e.clipboardData||window.clipboardData)?.items||[];
+      for(let i=0;i<items.length;i++){
+        if(items[i].type.indexOf('image')!==-1){
+          e.preventDefault();
+          const blob=items[i].getAsFile();
+          if(blob)compressImage(blob,url=>attachScreenshot(zone.dataset.shotPaste,url));
+          return;
+        }
+      }
+      alert('No image found on clipboard. Copy or take a screenshot first, then paste here.');
+    });
+  });
+
+  root.querySelectorAll('[data-shot-remove]').forEach(btn=>{
+    btn.addEventListener('click',()=>removeScreenshot(btn.dataset.shotRemove));
+  });
+
+  renderTabs();
+  updateCalcs();
+  updateButtons();
+  renderProgress();
+}
+
+function complete(i){
+  const fieldsOk=S[i].fields.every(([k])=>String(val(k)).trim().length>0);
+  const shot=S[i].screenshot;
+  const shotOk=!shot||shot.optional||String(val(shot.key)).startsWith('data:image');
+  let chartOk=true;
+  if(S[i].investmentChart){
+    const alloc=data.allocations||{};
+    const selected=INVESTMENT_OPTIONS.filter(([key])=>alloc[key]?.selected);
+    const total=selected.reduce((sum,[key])=>sum+(Number(alloc[key].percent)||0),0);
+    chartOk=selected.length>0&&selected.every(([key])=>Number(alloc[key].percent)>0)&&total===100;
+  }
+  return fieldsOk&&shotOk&&chartOk;
+}
+
+function renderTabs(){
+  tabs.innerHTML=S.map((s,i)=>{
+    return `<button type="button" class="tab ${i===current?'active':''} ${complete(i)?'done':''}" onclick="go(${i})">${i+1}. ${esc(s.title.replace(/^\d+\.\s*/,''))}</button>`;
+  }).join('');
+}
+
+function renderProgress(){
+  const n=S.filter((_,i)=>complete(i)).length;
+  document.getElementById('progressText').textContent=`${n} of 15 sections complete`;
+  document.getElementById('progressBar').style.width=(n/15*100)+'%';
+  renderTabs();
+}
+
+function chartAllocationComplete(){
+  const alloc=data.allocations||{};
+  const selected=INVESTMENT_OPTIONS.filter(([key])=>alloc[key]?.selected);
+  return selected.length>0&&selected.every(([key])=>Number(alloc[key].percent)>0)&&selected.reduce((sum,[key])=>sum+(Number(alloc[key].percent)||0),0)===100;
+}
+
+function updateButtons(){
+  S.forEach((s,i)=>{
+    const ok=complete(i);
+    const b=document.getElementById('next'+i);
+    if(b)b.disabled=!ok;
+    const st=document.getElementById('sectionStatus'+i);
+    if(st)st.textContent=ok?'✓ Section complete':(s.investmentChart&&!chartAllocationComplete()?'Complete the written answers and make the pie chart total 100%':'Some required answers or proof are still missing');
+  });
+}
+
+function go(i){
+  if(i<0||i>=15)return;
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  current=i;
+  root.querySelectorAll('.section').forEach((el,j)=>el.classList.toggle('hide',j!==i));
+  renderTabs();
+  const activeTab=tabs.children[i];
+  if(activeTab)activeTab.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  window.scrollTo({top:document.querySelector('.progressbox').offsetTop-10,behavior:'smooth'});
+}
+
+function next(i){
+  if(!complete(i)){
+    alert('Please complete every required box and screenshot before moving on.');
+    return;
+  }
+  if(i<14)go(i+1);
+  else document.getElementById('finalPanel').scrollIntoView({behavior:'smooth'});
+}
+
+function num(k){return parseFloat(val(k))||0}
+function money(n){return '$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+function updateCalcs(){
+  const wage=num('wage'),hours=num('hours')||40,annual=wage*hours*52,gross=annual/12,tax=gross*0.20,net=gross-tax;
+  const a=document.getElementById('calc-income');
+  if(a)a.innerHTML=`<strong>Income Check:</strong> Gross Annual: ${money(annual)} • Gross Monthly: ${money(gross)} • Est. Taxes (20%): ${money(tax)} • <strong>Net Monthly Pay: ${money(net)}</strong>`;
+
+  const b=document.getElementById('calc-savings');
+  if(b){
+    const rate=net<3000?0.10:0.15;
+    b.innerHTML=`<strong>Required Savings Target:</strong> Because your net monthly income is ${money(net)}, you must save <strong>${Math.round(rate*100)}% = ${money(net*rate)}/month</strong>.`;
+  }
+
+  const p=num('price');
+  const pay=(r,m)=>p>0?(p*(r/12)/(1-Math.pow(1+r/12,-m))):0;
+  const l=document.getElementById('calc-loan');
+  if(l){
+    const m48=pay(0.07,48),m60=pay(0.075,60);
+    l.innerHTML=`• <strong>48 months @ 7.0%:</strong> ${money(m48)}/mo | Total Paid: ${money(m48*48)} | Total Interest: ${money(Math.max(0,m48*48-p))}<br>• <strong>60 months @ 7.5%:</strong> ${money(m60)}/mo | Total Paid: ${money(m60*60)} | Total Interest: ${money(Math.max(0,m60*60-p))}`;
+  }
+
+  const f=document.getElementById('calc-fuel');
+  if(f){
+    const one=num('commute'),pers=num('personalMiles'),totalMiles=(one*2*20)+pers;
+    const mpg=num('cityMpgUsed'),gallons=mpg>0?totalMiles/mpg:0,cost=gallons*num('gasPrice');
+    f.innerHTML=`<strong>Driving Math Check:</strong> Work Miles (${one} × 2 × 20): ${(one*40).toFixed(1)} mi + Personal (${pers} mi) = <strong>${totalMiles.toFixed(1)} total miles</strong> • Gallons Needed: ${gallons.toFixed(2)} • Est. Fuel Cost: <strong>${money(cost)}/mo</strong>`;
+  }
+
+  const c=document.getElementById('calc-budget');
+  if(c){
+    const keys=['budgetSavings','budgetRent','budgetUtilities','budgetCar','budgetTransport','budgetInsurance','budgetEntertainment','budgetClothing','budgetMisc','budgetStudentLoan','budgetFood'];
+    const total=keys.reduce((t,k)=>t+num(k),0);
+    const inc=num('netIncome');
+    const left=inc-total;
+    const ok=inc>0&&left>=0;
+    c.innerHTML=`<strong>Final Budget Check:</strong> Total Monthly Spending + Savings: <strong>${money(total)}</strong> | Net Income: <strong>${money(inc)}</strong> | Leftover Balance: <strong>${money(left)}</strong><br><span style="color:${ok?'var(--ok)':'#b00020'};font-weight:800">${ok?'✓ Great job! Your budget is balanced within your net income.':'⚠ Over budget! Reduce expenses before printing your final PDF.'}</span>`;
+  }
+}
+
+function confirmIncompleteSubmission(action){
+  const missing=S.map((section,i)=>complete(i)?null:section.title).filter(Boolean);
+  if(!missing.length)return true;
+  const preview=missing.slice(0,6).join('\\n');
+  const more=missing.length>6?`\\n…and ${missing.length-6} more section(s).`:'';
+  return confirm(`You have ${missing.length} of 15 sections incomplete:\\n\\n${preview}${more}\\n\\nYou can submit now, but your packet/backup will be incomplete. Continue?`);
+}
+
+function printPDF(){
+  if(!confirmIncompleteSubmission('PDF'))return;
+  root.querySelectorAll('.section').forEach(el=>el.classList.remove('hide'));
+  setTimeout(()=>{
+    window.print();
+    go(current);
+  },150);
+}
+
+function downloadJSON(){
+  if(!confirmIncompleteSubmission('backup'))return;
+  const blob=new Blob([JSON.stringify({project:'Westview-Budget-O-Rama',exported:new Date().toISOString(),responses:data},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  const safeName=(val('student')||'Student').replace(/[^a-z0-9]/gi,'_');
+  a.download=`Budget-O-Rama_${safeName}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Teacher Access Portal (Code: 0511)
+const teacherModal=document.getElementById('teacherModal');
+document.getElementById('teacherBtn').addEventListener('click',()=>{
+  document.getElementById('teacherPin').value='';
+  document.getElementById('pinError').textContent='';
+  document.getElementById('teacherLogin').classList.remove('hide');
+  document.getElementById('teacherDash').classList.add('hide');
+  teacherModal.classList.remove('hide');
+});
+document.getElementById('closeTeacherBtn').addEventListener('click',()=>teacherModal.classList.add('hide'));
+document.getElementById('unlockTeacherBtn').addEventListener('click',()=>{
+  if(document.getElementById('teacherPin').value.trim()==='0511'){
+    document.getElementById('teacherLogin').classList.add('hide');
+    document.getElementById('teacherDash').classList.remove('hide');
+    renderTeacherSummary();
+  }else{
+    document.getElementById('pinError').textContent='Incorrect teacher access code.';
+  }
+});
+
+function renderTeacherSummary(){
+  const doneCount=S.filter((_,i)=>complete(i)).length;
+  const keys=['budgetSavings','budgetRent','budgetUtilities','budgetCar','budgetTransport','budgetInsurance','budgetEntertainment','budgetClothing','budgetMisc','budgetStudentLoan','budgetFood'];
+  const totalExp=keys.reduce((t,k)=>t+num(k),0);
+  const netInc=num('netIncome');
+  const shots=['shotHousing','shotVehicle','shotInsurance'].filter(k=>String(val(k)).startsWith('data:image')).length;
+
+  document.getElementById('teacherSummary').innerHTML=`
+    <table class="teacher-table">
+      <tr><th>Student Name</th><td>${esc(val('student')||'Not entered')}</td><th>Period</th><td>${esc(val('period')||'—')}</td></tr>
+      <tr><th>Sections Complete</th><td>${doneCount} / 15</td><th>Screenshots Attached</th><td>${shots}</td></tr>
+      <tr><th>Net Monthly Income</th><td>${money(netInc)}</td><th>Total Budgeted</th><td>${money(totalExp)} (Leftover: ${money(netInc-totalExp)})</td></tr>
+      <tr><th>Blocked Paste Attempts</th><td colspan="3">${data._pasteAttempts||0} blocked text-paste attempt(s)</td></tr>
+    </table>
+    <p class="hint">Click <strong>Print Full Student Packet (PDF)</strong> below to view or save all 15 sections and attached screenshots at once.</p>
+  `;
+  root.querySelectorAll('.section').forEach(el=>el.classList.remove('hide'));
+}
+
+document.getElementById('loadJsonInput').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const parsed=JSON.parse(ev.target.result);
+      data=parsed.responses||parsed;
+      saveStore();
+      render();
+      renderTeacherSummary();
+      alert('Student backup loaded successfully.');
+    }catch(err){
+      alert('Could not read JSON backup file.');
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('pdfBtn').addEventListener('click',printPDF);
+document.getElementById('jsonBtn').addEventListener('click',downloadJSON);
+
+render();
+</script>
+</body>
+</html>
